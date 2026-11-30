@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RetroJunkie — Same junk. New home.</title>
+<meta name="description" content="RetroJunkie has moved to McRetro.net.">
+<noscript><meta http-equiv="refresh" content="10;url=https://mcretro.net/"></noscript>
+<style>
+:root{color-scheme:light dark;--bg:#fff8dc;--fg:#262822;--muted:#595e57;--accent:#176849;--track:#d8ddd5}
+@media(prefers-color-scheme:dark){:root{--bg:#111412;--fg:#e8ede8;--muted:#a9b3ab;--accent:#80e9b0;--track:#303933}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif;text-align:center}
+main{max-width:580px;width:100%}
+.domain{font:600 13px/1.5 ui-monospace,monospace;letter-spacing:.18em;color:var(--muted)}
+svg{width:min(100%,300px);height:auto;display:block;margin:24px auto}
+h1{font-size:clamp(1.8rem,6vw,2.5rem);line-height:1.15;margin:20px 0 12px}
+p{margin:12px 0}
+a,button{color:var(--accent)}
+.progress{max-width:300px;margin:28px auto 10px;height:4px;background:var(--track);border-radius:4px;overflow:hidden}
+#bar{height:100%;background:var(--accent);width:100%}
+.muted,footer{color:var(--muted);font-size:.9rem}
+.continue{display:inline-block;margin:12px 0 4px;border:1px solid var(--accent);padding:10px 20px;border-radius:7px;text-decoration:none;font-weight:600}
+.continue:hover{text-decoration:underline}
+button{font:inherit;font-size:.85rem;border:0;background:none;text-decoration:underline;cursor:pointer;padding:10px}
+footer{margin-top:28px}
+.tagline{font-family:ui-monospace,monospace;color:var(--muted)}
+.history{border-top:1px solid var(--track);margin-top:24px;padding-top:16px;font-size:.9rem}
+.history a{display:inline-block;padding:5px 0}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<main>
+<p class="domain">RETROJUNKIE.NET</p>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 245" role="img" aria-label="Illustrated retro computer monitor displaying RetroJunkie, system migrated">
+<defs><linearGradient id="case" x2="1" y2="1"><stop stop-color="#d8d3c4"/><stop offset="1" stop-color="#a7a391"/></linearGradient><radialGradient id="screen"><stop stop-color="#254b48"/><stop offset="1" stop-color="#101b1c"/></radialGradient><pattern id="scan" width="2" height="4" patternUnits="userSpaceOnUse"><path d="M0 0H2" stroke="#000" opacity=".25"/></pattern></defs>
+<ellipse cx="170" cy="227" rx="135" ry="9" fill="#000" opacity=".13"/><rect x="35" y="12" width="270" height="191" rx="17" fill="url(#case)" stroke="#77766c" stroke-width="2"/><rect x="49" y="25" width="242" height="149" rx="12" fill="#343a36"/><rect x="57" y="33" width="226" height="133" rx="15" fill="url(#screen)"/><g fill="#80e9b0" font-family="monospace" text-anchor="middle"><text x="170" y="91" font-size="24" font-weight="bold">RETROJUNKIE</text><text x="170" y="119" font-size="13">SYSTEM MIGRATED_</text></g><rect x="57" y="33" width="226" height="133" rx="15" fill="url(#scan)"/><path d="M58 187h52m-52 5h52" stroke="#77766c" stroke-width="2"/><circle cx="277" cy="188" r="4" fill="#4ca96a"/><path d="M132 203l-9 17h94l-9-17" fill="#a7a391"/><rect x="108" y="219" width="124" height="8" rx="3" fill="#c4beae"/>
+</svg>
+<h1>Same junk. New home.</h1>
+<p class="tagline">We'll be back. 199X is calling.</p>
+<p>RetroJunkie has moved to <a href="https://mcretro.net/">McRetro.net</a>.<br>The retro computing adventures continue!</p>
+
+<div class="progress" aria-hidden="true" id="progress" hidden><div id="bar"></div></div>
+<p class="muted" id="status">Automatically redirecting in 10 seconds…</p>
+<a class="continue" href="https://mcretro.net/">Continue to McRetro.net →</a><br>
+<button id="cancel" type="button" hidden>Cancel automatic redirect</button>
+<section class="history" aria-label="RetroJunkie history">
+<p>Curious what RetroJunkie looked like back then?</p>
+<a class="historical" href="https://web.archive.org/web/20130205231855/http://retrojunkie.net/">Explore the original RetroJunkie website (Wayback Machine, 5 February 2013)</a><br>
+<a class="historical" id="old" href="historical-landing.html">View the previous landing page</a>
+</section>
+<footer>RetroJunkie — Gone, but not forgotten.</footer>
+</main>
+<script>
+(() => {
+ const duration = 10000, destination = 'https://mcretro.net/';
+ const status = document.getElementById('status'), bar = document.getElementById('bar'), cancel = document.getElementById('cancel'), progress = document.getElementById('progress');
+ if (location.hostname.toLowerCase() === 'nixmcretro.github.io') document.getElementById('old').href = '/retrojunkie.net/historical-landing.html';
+ const start = performance.now();
+ progress.hidden = false;
+ cancel.hidden = false;
+ const timer = setInterval(() => {
+  const remaining = Math.max(0, duration - (performance.now() - start));
+  status.textContent = 'Automatically redirecting in ' + Math.ceil(remaining / 1000) + ' seconds…';
+  bar.style.width = (remaining / duration * 100) + '%';
+  if (remaining === 0) { clearInterval(timer); window.location.replace(destination); }
+ }, 100);
+ const stop = () => { clearInterval(timer); status.textContent = 'Automatic redirect cancelled.'; cancel.hidden = true; progress.hidden = true; };
+ cancel.addEventListener('click', stop);
+ document.querySelectorAll('.historical').forEach(link => { link.addEventListener('click', stop); link.addEventListener('auxclick', stop); link.addEventListener('focus', stop); });
+})();
+</script>
+</body>
+</html>

@@ -12,7 +12,7 @@ McRetro.net is part hardware workshop, part internet scrapbook and part evidence
 
 ## 🛠️ What's lurking at McRetro.net?
 
-| | |
+| Category | What you'll find |
 | --- | --- |
 | 🎮 **Retro gaming** | Sega, Sony, vintage consoles and development hardware |
 | 🖥️ **Old computers** | Classic Macintosh hardware, repairs, upgrades and experiments |

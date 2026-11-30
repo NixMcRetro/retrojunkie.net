@@ -7,14 +7,15 @@
 <meta name="description" content="RetroJunkie.net has moved to McRetro.net.">
 <noscript><meta http-equiv="refresh" content="60;url=https://mcretro.net/"></noscript>
 <style>
-:root{color-scheme:light dark;--bg:#fff8dc;--fg:#262822;--muted:#595e57;--accent:#176849;--track:#d8ddd5}
-@media(prefers-color-scheme:dark){:root{--bg:#111412;--fg:#e8ede8;--muted:#a9b3ab;--accent:#80e9b0;--track:#303933}}
+@font-face{font-family:Montserrat;src:url('/assets/fonts/montserrat/montserrat-latin-700-normal.woff2') format('woff2');font-style:normal;font-weight:700;font-display:swap}
+:root{color-scheme:light dark;--bg:#fff8dc;--fg:#262822;--muted:#595e57;--accent:#176849;--track:#d8ddd5;--frame-text:#1A1A1A;--frame-panel:#FFFDF2}
+@media(prefers-color-scheme:dark){:root{--bg:#111412;--fg:#e8ede8;--muted:#a9b3ab;--accent:#80e9b0;--track:#303933;--frame-text:#F5F0E4;--frame-panel:#242B38}}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif;text-align:center}
 main{max-width:580px;width:100%}
 .domain{font:600 13px/1.5 ui-monospace,monospace;letter-spacing:.18em;color:var(--muted)}
-.welcome{display:grid;position:relative;width:100%;max-width:580px;aspect-ratio:800/533;margin:24px auto;overflow:hidden;border-radius:8px}
-.welcome img{grid-area:1/1;display:block;width:100%;height:100%;object-fit:contain;transition:opacity 600ms ease-in-out}
+.welcome{display:grid;position:relative;width:100%;max-width:580px;margin:24px auto;overflow:hidden;padding:1px;border:1px solid var(--frame-text);background:var(--frame-panel);border-radius:0}
+.welcome img{grid-area:1/1;display:block;width:100%;height:auto;object-fit:contain;transition:opacity 600ms ease-in-out}
 .welcome .photo{opacity:0}
 @media(hover:hover) and (pointer:fine){.welcome:hover .photo{opacity:1}}
 @media(hover:none) and (pointer:coarse) and (prefers-reduced-motion:no-preference){.welcome .photo{transition:none;animation:welcome-crossfade 10s ease-in-out infinite}}
@@ -22,7 +23,8 @@ main{max-width:580px;width:100%}
 .welcome:focus-visible .photo{opacity:1}
 .welcome:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
 @media(prefers-reduced-motion:reduce){.welcome img{transition:none}}
-h1{font-size:clamp(1.8rem,6vw,2.5rem);line-height:1.15;margin:20px 0 12px}
+h1{font-family:Montserrat,'Helvetica Neue',sans-serif;font-weight:700;font-size:1.75rem;line-height:1.2;margin:20px 0 12px}
+@media(max-width:500px){h1{font-size:clamp(1.3rem,6.2vw,1.75rem);line-height:1.25}}
 p{margin:12px 0}
 a,button{color:var(--accent)}
 .progress{max-width:300px;margin:28px auto 10px;height:4px;background:var(--track);border-radius:4px;overflow:hidden}
@@ -57,6 +59,10 @@ button{font:inherit;font-size:.85rem;border:0;background:none;text-decoration:un
  const status = document.getElementById('status'), bar = document.getElementById('bar'), cancel = document.getElementById('cancel'), progress = document.getElementById('progress');
  if (location.hostname.toLowerCase() === 'nixmcretro.github.io' || location.pathname.startsWith('/retrojunkie.net/')) {
   document.querySelectorAll('.welcome img').forEach(img => { img.src = '/retrojunkie.net/' + img.getAttribute('src').split('/').pop(); });
+ }
+ if (location.hostname.toLowerCase() === 'nixmcretro.github.io') {
+  const sheet = new FontFace('Montserrat', "url('/retrojunkie.net/assets/fonts/montserrat/montserrat-latin-700-normal.woff2')", {weight:'700', style:'normal', display:'swap'});
+  document.fonts.add(sheet);
  }
  const start = performance.now();
  progress.hidden = false;

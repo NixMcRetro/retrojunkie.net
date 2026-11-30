@@ -19,7 +19,7 @@ Two images, one little trip down memory lane.
 | 🖌️ Watercolour | `welcome1.jxl` |
 | 📸 Original photograph | `welcome2.jxl` |
 
-Both are 800 × 533 pixels, served exclusively as JPEG XL. No fallback formats, no unnecessary image-animation JavaScript.
+Both are 800 × 533 pixels, served exclusively as JPEG XL. No fallback formats, no unnecessary image-animation JavaScript. The square 1px border and 1px padding match McRetro.net's homepage. Headings use the same locally hosted Montserrat Bold font, with its Open Font License included.
 
 - 🖱️ **Desktop:** hover over the artwork to reveal the photograph; move away to bring back the watercolour.
 - 📱 **Mobile:** the images alternate every five seconds with a 600 ms crossfade, just like [Channel Chirp](https://channelchirp.com/).

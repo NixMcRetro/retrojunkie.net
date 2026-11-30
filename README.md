@@ -8,9 +8,9 @@ RetroJunkie may have packed up its soldering iron and moved to [McRetro.net](htt
 
 ## 🕰️ Back to the future
 
-- 🌐 [Visit McRetro.net](https://mcretro.net/) — the retro computing adventures continue!
-- 📼 [Travel back in time](https://web.archive.org/web/20130205231855/http://retrojunkie.net/) — the Wayback Machine capture from 5 February 2013.
-- 📜 [The previous landing page](historical-landing.html) — original cream background, ASCII artwork and all, preserved byte-for-byte.
+- 🌐 [Visit McRetro.net](https://mcretro.net/). the retro computing adventures continue!
+- 📼 [Travel back in time](https://web.archive.org/web/20130205231855/http://retrojunkie.net/). the Wayback Machine capture from 5 February 2013.
+- 📜 [The previous landing page](historical-landing.html). original cream background, ASCII artwork and all, preserved byte-for-byte.
 
 The contents of the archived capture have not been independently verified.
 
@@ -63,6 +63,6 @@ Original image Git blob hashes (both verified against the uploaded repository fi
 
 ---
 
-💾 RetroJunkie — gone, but not forgotten.
+💾 RetroJunkie. gone, but not forgotten.
 
 Made for the love of old technology, questionable capacitors and the internet of yesteryear. ❤️

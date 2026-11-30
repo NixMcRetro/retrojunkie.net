@@ -13,7 +13,7 @@
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif;text-align:center}
 main{max-width:580px;width:100%}
-.domain{margin:0 0 18px;font-family:Korataki,Montserrat,sans-serif;font-weight:400;font-size:clamp(1.15rem,5.5vw,2.2rem);line-height:1.2;letter-spacing:.15em;color:var(--frame-text)}
+.domain{margin:0 0 18px;font-family:Korataki,sans-serif;font-weight:400;font-size:clamp(1.15rem,5.5vw,2.2rem);line-height:1.2;letter-spacing:.15em;color:var(--frame-text)}
 .welcome{display:grid;position:relative;width:100%;max-width:580px;margin:24px auto;overflow:hidden;padding:1px;border:1px solid var(--frame-text);background:var(--frame-panel);border-radius:0}
 .welcome img{grid-area:1/1;display:block;width:100%;height:auto;object-fit:contain;transition:opacity 600ms ease-in-out}
 .welcome .photo{opacity:0}
@@ -28,8 +28,6 @@ a,button{color:var(--accent)}
 .progress{max-width:300px;margin:28px auto 10px;height:4px;background:var(--track);border-radius:4px;overflow:hidden}
 #bar{height:100%;background:var(--accent);width:100%}
 .muted{color:var(--muted);font-size:.9rem}
-.continue{display:inline-block;margin:12px 0 4px;border:1px solid var(--accent);padding:10px 20px;border-radius:7px;text-decoration:none;font-weight:600}
-.continue:hover{text-decoration:underline}
 button{font:inherit;border:0;background:none;text-decoration:underline;cursor:pointer;padding:0;display:inline}
 .tagline{font-family:ui-monospace,monospace;color:var(--muted)}
 [hidden]{display:none!important}
@@ -47,7 +45,6 @@ button{font:inherit;border:0;background:none;text-decoration:underline;cursor:po
 <p class="muted">The old page you requested is no longer available at this address.</p>
 <div class="progress" aria-hidden="true" id="progress" hidden><div id="bar"></div></div>
 <p class="muted"><span id="status">Automatically redirecting in 60 seconds…</span> <button id="cancel" type="button" aria-label="Cancel automatic redirect" hidden>abort?</button></p>
-<a class="continue" href="https://mcretro.net/">Continue to McRetro.net →</a>
 </main>
 <script>
 (() => {

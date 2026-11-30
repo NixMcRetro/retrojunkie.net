@@ -41,7 +41,7 @@ Long live the personal homepage! 🌐
 <details>
 <summary>⚙️ Under the Bonnet</summary>
 
-This repository hosts the RetroJunkie.net landing page on GitHub Pages. Visitors are redirected to McRetro.net after 60 seconds, with the option to continue immediately or select the inline **abort?** control to cancel the countdown.
+This repository hosts the RetroJunkie.net landing page on GitHub Pages. Visitors are redirected to McRetro.net after 60 seconds. Visitors can also click the welcome image or the McRetro.net text link to continue immediately, or select the inline **abort?** control to cancel the countdown.
 
 The original photograph and watercolour artwork are served as JPEG XL, with desktop hover transitions and automatic mobile crossfades. The page shares McRetro.net's image framing, supports reduced-motion preferences and includes a custom 404 page for obsolete links.
 

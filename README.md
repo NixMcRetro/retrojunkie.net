@@ -1,6 +1,6 @@
 # 🕹️ RetroJunkie.net
 
-**Same junk. New home.** ✨
+**Same Junk. New Home.** ✨
 
 > Join us. 199X is calling.
 
@@ -10,20 +10,20 @@ McRetro.net is part hardware workshop, part internet scrapbook and part evidence
 
 [**🌐 Visit McRetro.net**](https://mcretro.net/) | [**✏️ Browse the Blog**](https://mcretro.net/blog/) | [**🎁 Explore the Goodies**](https://mcretro.net/goodies/)
 
-## 🛠️ What's lurking at McRetro.net?
+## 🛠️ What's Lurking at McRetro.net?
 
-| Category | What you'll find |
+| Category | What You'll Find |
 | --- | --- |
-| 🎮 **Retro gaming** | Sega, Sony, vintage consoles and development hardware |
-| 🖥️ **Old computers** | Classic Macintosh hardware, repairs, upgrades and experiments |
-| 💽 **Digital preservation** | BIOS and ROM dumps, disk imaging, software recovery and archival projects |
-| ☎️ **The old web** | GeoCities, forgotten homepages, dial-up nostalgia and internet history |
-| 🔧 **Technical tinkering** | Programming, electronics, networking and the occasional questionable capacitor |
-| 🦜 **Life beyond the soldering iron** | Photography, wildlife, birds and assorted adventures |
+| 🎮 **Retro Gaming** | Sega, Sony, vintage consoles and development hardware |
+| 🖥️ **Old Computers** | Classic Macintosh hardware, repairs, upgrades and experiments |
+| 💽 **Digital Preservation** | BIOS and ROM dumps, disk imaging, software recovery and archival projects |
+| ☎️ **The Old Web** | GeoCities, forgotten homepages, dial-up nostalgia and internet history |
+| 🔧 **Technical Tinkering** | Programming, electronics, networking and the occasional questionable capacitor |
+| 🦜 **Life Beyond the Soldering Iron** | Photography, wildlife, birds and assorted adventures |
 
 Sometimes things work. Sometimes the magic smoke escapes. Either way, there's usually something worth documenting. 🔥
 
-## 📼 Preserving a little internet history
+## 📼 Preserving a Little Internet History
 
 I've been putting things on the internet since the 1990s. RetroJunkie.net was one chapter in that adventure, running from February 2012 to December 2014. McRetro.net has carried on the tradition since July 2015.
 
@@ -31,7 +31,7 @@ The aim is to preserve the interesting bits, share what I've learned and leave e
 
 Long live the personal homepage! 🌐
 
-## 🚀 Find your next adventure
+## 🚀 Find Your Next Adventure
 
 - ✏️ [The Blog](https://mcretro.net/blog/) for repairs, experiments and adventures.
 - 🎁 [Goodies](https://mcretro.net/goodies/) for retro resources, restored websites and other curiosities.
@@ -39,7 +39,7 @@ Long live the personal homepage! 🌐
 - 👋 [About](https://mcretro.net/about/) for more about me and my internet history.
 
 <details>
-<summary>⚙️ Under the bonnet</summary>
+<summary>⚙️ Under the Bonnet</summary>
 
 This repository hosts the RetroJunkie.net landing page on GitHub Pages. Visitors are redirected to McRetro.net after 60 seconds, with the option to continue immediately or select the inline **abort?** control to cancel the countdown.
 

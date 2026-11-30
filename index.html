@@ -7,12 +7,13 @@
 <meta name="description" content="RetroJunkie.net has moved to McRetro.net.">
 <noscript><meta http-equiv="refresh" content="60;url=https://mcretro.net/"></noscript>
 <style>
+@font-face{font-family:Korataki;src:url('/assets/fonts/korataki.woff2') format('woff2'),url('/assets/fonts/korataki.woff') format('woff');font-style:normal;font-weight:400;font-display:swap}
 :root{color-scheme:light dark;--bg:#fff8dc;--fg:#262822;--muted:#595e57;--accent:#176849;--track:#d8ddd5;--frame-text:#1A1A1A;--frame-panel:#FFFDF2}
 @media(prefers-color-scheme:dark){:root{--bg:#111412;--fg:#e8ede8;--muted:#a9b3ab;--accent:#80e9b0;--track:#303933;--frame-text:#F5F0E4;--frame-panel:#242B38}}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif;text-align:center}
 main{max-width:580px;width:100%}
-.domain{font:600 13px/1.5 ui-monospace,monospace;letter-spacing:.18em;color:var(--muted)}
+.domain{margin:0 0 18px;font-family:Korataki,Montserrat,sans-serif;font-weight:400;font-size:clamp(1.15rem,5.5vw,2.2rem);line-height:1.2;letter-spacing:.15em;color:var(--frame-text)}
 .welcome{display:grid;position:relative;width:100%;max-width:580px;margin:24px auto;overflow:hidden;padding:1px;border:1px solid var(--frame-text);background:var(--frame-panel);border-radius:0}
 .welcome img{grid-area:1/1;display:block;width:100%;height:auto;object-fit:contain;transition:opacity 600ms ease-in-out}
 .welcome .photo{opacity:0}
@@ -36,7 +37,7 @@ button{font:inherit;border:0;background:none;text-decoration:underline;cursor:po
 </head>
 <body>
 <main>
-<p class="domain">RETROJUNKIE.NET</p>
+<h1 class="domain">RetroJunkie.net</h1>
 <a class="welcome" href="https://mcretro.net/" aria-label="Visit McRetro.net">
 <img src="welcome1.jxl" width="800" height="533" alt="Watercolour of a circuit board with integrated circuits and red wiring.">
 <img class="photo" src="welcome2.jxl" width="800" height="533" alt="Original photograph of the same circuit board." >

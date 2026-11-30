@@ -13,7 +13,15 @@
 body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif;text-align:center}
 main{max-width:580px;width:100%}
 .domain{font:600 13px/1.5 ui-monospace,monospace;letter-spacing:.18em;color:var(--muted)}
-svg{width:min(100%,300px);height:auto;display:block;margin:24px auto}
+.welcome{display:grid;position:relative;width:100%;max-width:580px;aspect-ratio:800/533;margin:24px auto;overflow:hidden;border-radius:8px}
+.welcome img{grid-area:1/1;display:block;width:100%;height:100%;object-fit:contain;transition:opacity 600ms ease-in-out}
+.welcome .photo{opacity:0}
+@media(hover:hover) and (pointer:fine){.welcome:hover .photo{opacity:1}}
+@media(hover:none) and (pointer:coarse) and (prefers-reduced-motion:no-preference){.welcome .photo{transition:none;animation:welcome-crossfade 10s ease-in-out infinite}}
+@keyframes welcome-crossfade{0%,44%{opacity:0}50%,94%{opacity:1}100%{opacity:0}}
+.welcome:focus-visible .photo{opacity:1}
+.welcome:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+@media(prefers-reduced-motion:reduce){.welcome img{transition:none}}
 h1{font-size:clamp(1.8rem,6vw,2.5rem);line-height:1.15;margin:20px 0 12px}
 p{margin:12px 0}
 a,button{color:var(--accent)}
@@ -33,10 +41,10 @@ footer{margin-top:28px}
 <body>
 <main>
 <p class="domain">RETROJUNKIE.NET</p>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 245" role="img" aria-label="Illustrated retro computer monitor displaying RetroJunkie, system migrated">
-<defs><linearGradient id="case" x2="1" y2="1"><stop stop-color="#d8d3c4"/><stop offset="1" stop-color="#a7a391"/></linearGradient><radialGradient id="screen"><stop stop-color="#254b48"/><stop offset="1" stop-color="#101b1c"/></radialGradient><pattern id="scan" width="2" height="4" patternUnits="userSpaceOnUse"><path d="M0 0H2" stroke="#000" opacity=".25"/></pattern></defs>
-<ellipse cx="170" cy="227" rx="135" ry="9" fill="#000" opacity=".13"/><rect x="35" y="12" width="270" height="191" rx="17" fill="url(#case)" stroke="#77766c" stroke-width="2"/><rect x="49" y="25" width="242" height="149" rx="12" fill="#343a36"/><rect x="57" y="33" width="226" height="133" rx="15" fill="url(#screen)"/><g fill="#80e9b0" font-family="monospace" text-anchor="middle"><text x="170" y="91" font-size="24" font-weight="bold">RETROJUNKIE</text><text x="170" y="119" font-size="13">SYSTEM MIGRATED_</text></g><rect x="57" y="33" width="226" height="133" rx="15" fill="url(#scan)"/><path d="M58 187h52m-52 5h52" stroke="#77766c" stroke-width="2"/><circle cx="277" cy="188" r="4" fill="#4ca96a"/><path d="M132 203l-9 17h94l-9-17" fill="#a7a391"/><rect x="108" y="219" width="124" height="8" rx="3" fill="#c4beae"/>
-</svg>
+<a class="welcome" href="https://mcretro.net/" aria-label="Visit McRetro.net">
+<img src="/welcome1.jxl" width="800" height="533" alt="Watercolour of a circuit board with integrated circuits and red wiring.">
+<img class="photo" src="/welcome2.jxl" width="800" height="533" alt="Original photograph of the same circuit board." >
+</a>
 <h1>Same junk. New home.</h1>
 <p class="tagline">We'll be back. 199X is calling.</p>
 <p>RetroJunkie has moved to <a href="https://mcretro.net/">McRetro.net</a>.<br>The retro computing adventures continue!</p>
@@ -57,6 +65,10 @@ footer{margin-top:28px}
  const duration = 60000, destination = 'https://mcretro.net/';
  const status = document.getElementById('status'), bar = document.getElementById('bar'), cancel = document.getElementById('cancel'), progress = document.getElementById('progress');
  if (location.hostname.toLowerCase() === 'nixmcretro.github.io') document.getElementById('old').href = '/retrojunkie.net/historical-landing.html';
+ if (location.hostname.toLowerCase() === 'nixmcretro.github.io' || location.pathname.startsWith('/retrojunkie.net/')) {
+  document.querySelectorAll('.welcome img').forEach(img => { img.src = '/retrojunkie.net/' + img.getAttribute('src').split('/').pop(); });
+  document.getElementById('old').href = '/retrojunkie.net/historical-landing.html';
+ }
  const start = performance.now();
  progress.hidden = false;
  cancel.hidden = false;

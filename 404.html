@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RetroJunkie — Same junk. New home.</title>
 <meta name="description" content="RetroJunkie has moved to McRetro.net.">
-<noscript><meta http-equiv="refresh" content="10;url=https://mcretro.net/"></noscript>
+<noscript><meta http-equiv="refresh" content="60;url=https://mcretro.net/"></noscript>
 <style>
 :root{color-scheme:light dark;--bg:#fff8dc;--fg:#262822;--muted:#595e57;--accent:#176849;--track:#d8ddd5}
 @media(prefers-color-scheme:dark){:root{--bg:#111412;--fg:#e8ede8;--muted:#a9b3ab;--accent:#80e9b0;--track:#303933}}
@@ -42,7 +42,7 @@ footer{margin-top:28px}
 <p>RetroJunkie has moved to <a href="https://mcretro.net/">McRetro.net</a>.<br>The retro computing adventures continue!</p>
 <p class="muted">The old page you requested is no longer available at this address.</p>
 <div class="progress" aria-hidden="true" id="progress" hidden><div id="bar"></div></div>
-<p class="muted" id="status">Automatically redirecting in 10 seconds…</p>
+<p class="muted" id="status">Automatically redirecting in 60 seconds…</p>
 <a class="continue" href="https://mcretro.net/">Continue to McRetro.net →</a><br>
 <button id="cancel" type="button" hidden>Cancel automatic redirect</button>
 <section class="history" aria-label="RetroJunkie history">
@@ -54,7 +54,7 @@ footer{margin-top:28px}
 </main>
 <script>
 (() => {
- const duration = 10000, destination = 'https://mcretro.net/';
+ const duration = 60000, destination = 'https://mcretro.net/';
  const status = document.getElementById('status'), bar = document.getElementById('bar'), cancel = document.getElementById('cancel'), progress = document.getElementById('progress');
  if (location.hostname.toLowerCase() === 'nixmcretro.github.io') document.getElementById('old').href = '/retrojunkie.net/historical-landing.html';
  const start = performance.now();

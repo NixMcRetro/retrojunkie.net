@@ -1,7 +1,7 @@
 # retrojunkie.net
 Historical RetroJunkie landing page and redirection to McRetro.net.
 
-This independent GitHub Pages site includes a ten-second redirect, a cancellation control, a no-JavaScript refresh, a custom 404 page, the original Wayback Machine link and the previous landing page, preserved byte-for-byte from the supplied HTML. The CRT is a new illustrative SVG placeholder, not a recovered photograph. The original archive capture is dated 5 February 2013; its contents have not been independently verified.
+This independent GitHub Pages site includes a sixty-second redirect, a cancellation control, a no-JavaScript refresh, a custom 404 page, the original Wayback Machine link and the previous landing page, preserved byte-for-byte from the supplied HTML. The CRT is a new illustrative SVG placeholder, not a recovered photograph. The original archive capture is dated 5 February 2013; its contents have not been independently verified.
 
 ## Deployment
 1. Verify retrojunkie.net under account Settings > Pages using the TXT record GitHub supplies.

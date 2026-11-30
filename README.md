@@ -4,58 +4,53 @@
 
 > Join us. 199X is calling.
 
-RetroJunkie.net may have packed up its soldering iron and moved to [McRetro.net](https://mcretro.net/), but a little corner of the old internet lives on here. Grab a floppy disk, fire up the CRT and enjoy the nostalgia. 💾
+Back in February 2012, RetroJunkie.net was my little corner of the internet for old computers, video games, hardware repairs and YouTube adventures. Much of that material eventually found its way to [McRetro.net](https://mcretro.net/), where the tinkering continues today. 💾
 
-## 🕰️ Back to the future
+McRetro.net is part hardware workshop, part internet scrapbook and part evidence of my inability to leave old technology alone.
 
-- 🌐 [Visit McRetro.net](https://mcretro.net/). The retro computing adventures continue!
+[**🌐 Visit McRetro.net**](https://mcretro.net/) | [**✏️ Browse the Blog**](https://mcretro.net/blog/) | [**🎁 Explore the Goodies**](https://mcretro.net/goodies/)
 
-## 🎨 A little JPEG XL magic
+## 🛠️ What's lurking at McRetro.net?
 
-Two images, one little trip down memory lane.
-
-| Artwork | File |
+| | |
 | --- | --- |
-| 🖌️ Watercolour | `welcome1.jxl` |
-| 📸 Original photograph | `welcome2.jxl` |
+| 🎮 **Retro gaming** | Sega, Sony, vintage consoles and development hardware |
+| 🖥️ **Old computers** | Classic Macintosh hardware, repairs, upgrades and experiments |
+| 💽 **Digital preservation** | BIOS and ROM dumps, disk imaging, software recovery and archival projects |
+| ☎️ **The old web** | GeoCities, forgotten homepages, dial-up nostalgia and internet history |
+| 🔧 **Technical tinkering** | Programming, electronics, networking and the occasional questionable capacitor |
+| 🦜 **Life beyond the soldering iron** | Photography, wildlife, birds and assorted adventures |
 
-Both are 800 × 533 pixels, served exclusively as JPEG XL. No fallback formats, no unnecessary image-animation JavaScript. The square 1px border and 1px padding match McRetro.net's homepage. Headings use the same locally hosted Montserrat Bold font, with its Open Font License included.
+Sometimes things work. Sometimes the magic smoke escapes. Either way, there's usually something worth documenting. 🔥
 
-- 🖱️ **Desktop:** hover over the artwork to reveal the photograph; move away to bring back the watercolour.
-- 📱 **Mobile:** the images alternate every five seconds with a 600 ms crossfade, just like [Channel Chirp](https://channelchirp.com/).
-- ⌨️ **Accessibility:** keyboard focus reveals the photograph; reduced-motion preferences disable automatic cycling.
-- ⏳ **Next stop, McRetro:** a 60-second redirect with a countdown, cancellation control and a no-JavaScript refresh.
-- 🛸 **Lost in cyberspace?** A custom 404 page helps old links find their way home.
+## 📼 Preserving a little internet history
 
-## 🧰 What's in the box?
+I've been putting things on the internet since the 1990s. RetroJunkie.net was one chapter in that adventure, running from February 2012 to December 2014. McRetro.net has carried on the tradition since July 2015.
 
-| File | Purpose |
-| --- | --- |
-| `index.html` | The new landing page |
-| `404.html` | A friendly rescue for obsolete URLs |
-| `welcome1.jxl` / `welcome2.jxl` | The welcome artwork |
-| `.nojekyll` | Static GitHub Pages publishing |
+The aim is to preserve the interesting bits, share what I've learned and leave enough information behind for someone else to pick up where I left off. The experiments, mistakes and wonderfully weird discoveries are all part of the story.
 
-## 🚀 Launch sequence
+Long live the personal homepage! 🌐
 
-1. Verify `retrojunkie.net` in account **Settings → Pages** using the TXT record GitHub supplies.
-2. In this repository, open **Settings → Pages** and select **Deploy from a branch**, `main`, `/ (root)`. Test the site.
-3. Set `retrojunkie.net` as the custom domain in this repository only; GitHub will create the CNAME file for branch publishing.
-4. Check the existing RetroJunkie DNS records and redirect rules. Configure the [GitHub Pages DNS records](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site) as appropriate, preserving unrelated records and leaving McRetro.net untouched.
-5. Once validation succeeds, enable **Enforce HTTPS**. Test the apex and www domains, an old URL, countdown, cancellation and image transitions.
+## 🚀 Find your next adventure
 
-The CNAME file assigns the custom domain to this repository. To change the redirect delay, update the script, noscript refresh and initial status in both HTML pages.
+- ✏️ [The Blog](https://mcretro.net/blog/) for repairs, experiments and adventures.
+- 🎁 [Goodies](https://mcretro.net/goodies/) for retro resources, restored websites and other curiosities.
+- 🦜 [Channel Chirp](https://mcretro.net/chirp/) for a rather more feathered kind of adventure.
+- 👋 [About](https://mcretro.net/about/) for more about me and my internet history.
 
 <details>
-<summary>🔍 JPEG XL preservation checks</summary>
+<summary>⚙️ Under the bonnet</summary>
 
-Original image Git blob hashes (both verified against the uploaded repository files):
+This repository hosts the RetroJunkie.net landing page on GitHub Pages. Visitors are redirected to McRetro.net after 60 seconds, with the option to continue immediately or cancel the countdown.
 
-- `welcome1.jxl`: `154fb21e641ef84125e8c62241db502d3663c208`
-- `welcome2.jxl`: `a7313bacec594b3316cff111fa55ad215e92b1ed`
+The original photograph and watercolour artwork are served as JPEG XL, with desktop hover transitions and automatic mobile crossfades. The page shares McRetro.net's heading typography and image framing, supports reduced-motion preferences and includes a custom 404 page for obsolete links.
+
+The custom domain is configured through the repository's `CNAME` file and Cloudflare DNS. To adjust the redirect delay, update the script, noscript refresh and initial countdown in `index.html` and `404.html`. The locally hosted Montserrat font is accompanied by its Open Font License.
 
 </details>
 
 ---
 
-Made for the love of old technology, questionable capacitors and the internet of yesteryear. ❤️
+💾 Made for the love of old technology, forgotten websites and the joy of finding out how things work.
+
+**Keep being awesome. See you at McRetro.net!** ❤️

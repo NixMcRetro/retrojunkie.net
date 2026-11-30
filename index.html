@@ -3,11 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RetroJunkie.net | Same junk. New home.</title>
+<title>RetroJunkie.net</title>
 <meta name="description" content="RetroJunkie.net has moved to McRetro.net.">
 <noscript><meta http-equiv="refresh" content="60;url=https://mcretro.net/"></noscript>
 <style>
-@font-face{font-family:Montserrat;src:url('assets/fonts/montserrat/montserrat-latin-700-normal.woff2') format('woff2');font-style:normal;font-weight:700;font-display:swap}
 :root{color-scheme:light dark;--bg:#fff8dc;--fg:#262822;--muted:#595e57;--accent:#176849;--track:#d8ddd5;--frame-text:#1A1A1A;--frame-panel:#FFFDF2}
 @media(prefers-color-scheme:dark){:root{--bg:#111412;--fg:#e8ede8;--muted:#a9b3ab;--accent:#80e9b0;--track:#303933;--frame-text:#F5F0E4;--frame-panel:#242B38}}
 *{box-sizing:border-box}
@@ -23,8 +22,6 @@ main{max-width:580px;width:100%}
 .welcome:focus-visible .photo{opacity:1}
 .welcome:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
 @media(prefers-reduced-motion:reduce){.welcome img{transition:none}}
-h1{font-family:Montserrat,'Helvetica Neue',sans-serif;font-weight:700;font-size:1.75rem;line-height:1.2;margin:20px 0 12px}
-@media(max-width:500px){h1{font-size:clamp(1.3rem,6.2vw,1.75rem);line-height:1.25}}
 p{margin:12px 0}
 a,button{color:var(--accent)}
 .progress{max-width:300px;margin:28px auto 10px;height:4px;background:var(--track);border-radius:4px;overflow:hidden}
@@ -32,7 +29,7 @@ a,button{color:var(--accent)}
 .muted{color:var(--muted);font-size:.9rem}
 .continue{display:inline-block;margin:12px 0 4px;border:1px solid var(--accent);padding:10px 20px;border-radius:7px;text-decoration:none;font-weight:600}
 .continue:hover{text-decoration:underline}
-button{font:inherit;font-size:.85rem;border:0;background:none;text-decoration:underline;cursor:pointer;padding:10px}
+button{font:inherit;border:0;background:none;text-decoration:underline;cursor:pointer;padding:0;display:inline}
 .tagline{font-family:ui-monospace,monospace;color:var(--muted)}
 [hidden]{display:none!important}
 </style>
@@ -44,14 +41,12 @@ button{font:inherit;font-size:.85rem;border:0;background:none;text-decoration:un
 <img src="welcome1.jxl" width="800" height="533" alt="Watercolour of a circuit board with integrated circuits and red wiring.">
 <img class="photo" src="welcome2.jxl" width="800" height="533" alt="Original photograph of the same circuit board." >
 </a>
-<h1>Same junk. New home.</h1>
 <p class="tagline">Join us. 199X is calling.</p>
 <p>RetroJunkie.net has moved to <a href="https://mcretro.net/">McRetro.net</a>.<br>The retro computing adventures continue!</p>
 
 <div class="progress" aria-hidden="true" id="progress" hidden><div id="bar"></div></div>
-<p class="muted" id="status">Automatically redirecting in 60 seconds…</p>
-<a class="continue" href="https://mcretro.net/">Continue to McRetro.net →</a><br>
-<button id="cancel" type="button" hidden>Cancel automatic redirect</button>
+<p class="muted"><span id="status">Automatically redirecting in 60 seconds…</span> <button id="cancel" type="button" aria-label="Cancel automatic redirect" hidden>abort?</button></p>
+<a class="continue" href="https://mcretro.net/">Continue to McRetro.net →</a>
 </main>
 <script>
 (() => {

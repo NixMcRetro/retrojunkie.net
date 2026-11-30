@@ -8,7 +8,7 @@ Back in February 2012, RetroJunkie.net was my little corner of the internet for 
 
 McRetro.net is part hardware workshop, part internet scrapbook and part evidence of my inability to leave old technology alone.
 
-[**🌐 Visit McRetro.net**](https://mcretro.net/) | [**✏️ Browse the Blog**](https://mcretro.net/blog/) | [**🎁 Explore the Goodies**](https://mcretro.net/goodies/)
+🌐 [**Visit McRetro.net**](https://mcretro.net/) | ✏️ [**Browse the Blog**](https://mcretro.net/blog/) | 🎁 [**Explore the Goodies**](https://mcretro.net/goodies/)
 
 ## 🛠️ What's Lurking at McRetro.net?
 

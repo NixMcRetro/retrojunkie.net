@@ -7,13 +7,19 @@
 <meta name="description" content="RetroJunkie.net has moved to McRetro.net.">
 <noscript><meta http-equiv="refresh" content="60;url=https://mcretro.net/"></noscript>
 <style>
-@font-face{font-family:Korataki;src:url('/assets/fonts/korataki.woff2') format('woff2'),url('/assets/fonts/korataki.woff') format('woff');font-style:normal;font-weight:400;font-display:swap}
 :root{color-scheme:light dark;--bg:#fff8dc;--fg:#262822;--muted:#595e57;--accent:#176849;--track:#d8ddd5;--frame-text:#1A1A1A;--frame-panel:#FFFDF2}
 @media(prefers-color-scheme:dark){:root{--bg:#111412;--fg:#e8ede8;--muted:#a9b3ab;--accent:#80e9b0;--track:#303933;--frame-text:#F5F0E4;--frame-panel:#242B38}}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif;text-align:center}
 main{max-width:580px;width:100%}
-.domain{margin:0 0 18px;font-family:Korataki,sans-serif;font-weight:400;font-size:clamp(1.15rem,5.5vw,2.2rem);line-height:1.2;letter-spacing:.15em;color:var(--frame-text)}
+.domain{display:grid;position:relative;width:100%;aspect-ratio:950/100;background:#000;margin:0 0 18px}
+.domain img{grid-area:1/1;display:block;width:100%;height:auto;min-width:0}
+.domain img:not(:first-child){opacity:0}
+.domain .mega{animation:header-mega 16.8s linear infinite}
+.domain .saturn{animation:header-saturn 16.8s linear infinite}
+@keyframes header-mega{0%,29.7619048%{opacity:0}33.3333333%,66.6666667%{opacity:1}66.667%,100%{opacity:0}}
+@keyframes header-saturn{0%,63.0952381%{opacity:0}66.6666667%,96.4285714%{opacity:1}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){.domain img{animation:none!important}}
 .welcome{display:grid;position:relative;width:100%;max-width:580px;margin:24px auto;overflow:hidden;padding:1px;border:1px solid var(--frame-text);background:var(--frame-panel);border-radius:0}
 .welcome img{grid-area:1/1;display:block;width:100%;height:auto;object-fit:contain;transition:opacity 600ms ease-in-out}
 .welcome .photo{opacity:0}
@@ -35,7 +41,11 @@ button{font:inherit;border:0;background:none;text-decoration:underline;cursor:po
 </head>
 <body>
 <main>
-<h1 class="domain">RetroJunkie.net</h1>
+<h1 class="domain">
+<img src="/header-1.jxl" width="950" height="100" alt="RetroJunkie.net - Get Your Fix!">
+<img class="mega" src="/header-2.jxl" width="950" height="100" alt="">
+<img class="saturn" src="/header-3.jxl" width="950" height="100" alt="">
+</h1>
 <a class="welcome" href="https://mcretro.net/" aria-label="Visit McRetro.net">
 <img src="/welcome1.jxl" width="800" height="533" alt="Watercolour of a circuit board with integrated circuits and red wiring.">
 <img class="photo" src="/welcome2.jxl" width="800" height="533" alt="Original photograph of the same circuit board." >
@@ -51,7 +61,7 @@ button{font:inherit;border:0;background:none;text-decoration:underline;cursor:po
  const duration = 60000, destination = 'https://mcretro.net/';
  const status = document.getElementById('status'), bar = document.getElementById('bar'), cancel = document.getElementById('cancel'), progress = document.getElementById('progress');
  if (location.hostname.toLowerCase() === 'nixmcretro.github.io' || location.pathname.startsWith('/retrojunkie.net/')) {
-  document.querySelectorAll('.welcome img').forEach(img => { img.src = '/retrojunkie.net/' + img.getAttribute('src').split('/').pop(); });
+  document.querySelectorAll('.welcome img, .domain img').forEach(img => { img.src = '/retrojunkie.net/' + img.getAttribute('src').split('/').pop(); });
  }
  const start = performance.now();
  progress.hidden = false;

@@ -12,9 +12,9 @@
 @media(prefers-color-scheme:dark){:root{--bg:#111412;--fg:#e8ede8;--muted:#a9b3ab;--accent:#80e9b0;--track:#303933;--frame-text:#F5F0E4;--frame-panel:#242B38}}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif;text-align:center}
-main{max-width:580px;width:100%}
-.domain{margin:0 0 18px;font-family:Korataki,sans-serif;font-weight:400;font-size:clamp(1.15rem,5.5vw,2.2rem);line-height:1.2;letter-spacing:.15em;color:var(--frame-text)}
-.welcome{display:grid;position:relative;width:100%;max-width:580px;margin:24px auto;overflow:hidden;padding:1px;border:1px solid var(--frame-text);background:var(--frame-panel);border-radius:0}
+main{max-width:580px;width:100%;margin-bottom:24px}
+.domain{margin:0 0 36px;font-family:Korataki,sans-serif;font-weight:400;font-size:clamp(1.15rem,5.5vw,2.2rem);line-height:1.2;letter-spacing:.15em;color:var(--frame-text)}
+.welcome{display:grid;position:relative;width:100%;max-width:580px;margin:24px auto 12px;overflow:hidden;padding:1px;border:1px solid var(--frame-text);background:var(--frame-panel);border-radius:0}
 .welcome img{grid-area:1/1;display:block;width:100%;height:auto;object-fit:contain;transition:opacity 600ms ease-in-out}
 .welcome .photo{opacity:0}
 @media(hover:hover) and (pointer:fine){.welcome:hover .photo{opacity:1}}

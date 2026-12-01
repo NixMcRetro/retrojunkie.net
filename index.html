@@ -11,15 +11,16 @@
 @media(prefers-color-scheme:dark){:root{--bg:#111412;--fg:#e8ede8;--muted:#a9b3ab;--accent:#80e9b0;--track:#303933;--frame-text:#F5F0E4;--frame-panel:#242B38}}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;padding:24px;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif;text-align:center}
-main{max-width:580px;width:100%;margin-bottom:24px}
-.domain{display:grid;position:relative;width:100%;aspect-ratio:950/100;background:#000;margin:0 0 36px}
-.domain img{grid-area:1/1;display:block;width:100%;height:auto;min-width:0}
+main{max-width:950px;width:100%;min-width:0;margin-bottom:24px}
+.domain{position:relative;width:100%;max-width:950px;aspect-ratio:950/100;background:#000;margin:0 auto 36px;overflow:hidden}
+.domain img{position:absolute;top:0;left:0;display:block;width:100%;height:auto;max-width:none}
 .domain img:not(:first-child){opacity:0}
 .domain .mega{animation:header-mega 16.8s linear infinite}
 .domain .saturn{animation:header-saturn 16.8s linear infinite}
 @keyframes header-mega{0%,29.7619048%{opacity:0}33.3333333%,66.6666667%{opacity:1}66.667%,100%{opacity:0}}
 @keyframes header-saturn{0%,63.0952381%{opacity:0}66.6666667%,96.4285714%{opacity:1}100%{opacity:0}}
 @media(prefers-reduced-motion:reduce){.domain img{animation:none!important}}
+.content{max-width:580px;width:100%;margin:0 auto}
 .welcome{display:grid;position:relative;width:100%;max-width:580px;margin:24px auto 12px;overflow:hidden;padding:1px;border:1px solid var(--frame-text);background:var(--frame-panel);border-radius:0}
 .welcome img{grid-area:1/1;display:block;width:100%;height:auto;object-fit:contain;transition:opacity 600ms ease-in-out}
 .welcome .photo{opacity:0}
@@ -44,6 +45,11 @@ button{font:inherit;border:0;background:none;text-decoration:underline;cursor:po
  .domain{margin-bottom:var(--title-gap)}
  .welcome{margin-top:0}
 }
+/* Keep the original lettering readable; crop the console side on narrow screens. */
+@media(max-width:640px){
+ .domain{height:min(100px,calc((100vw - 48px) / 3.5));aspect-ratio:auto}
+ .domain img{width:auto;height:100%}
+}
 </style>
 </head>
 <body>
@@ -53,6 +59,7 @@ button{font:inherit;border:0;background:none;text-decoration:underline;cursor:po
 <img class="mega" src="header-2.jxl" width="950" height="100" alt="">
 <img class="saturn" src="header-3.jxl" width="950" height="100" alt="">
 </h1>
+<div class="content">
 <a class="welcome" href="https://mcretro.net/" aria-label="Visit McRetro.net">
 <img src="welcome1.jxl" width="800" height="533" alt="Watercolour of a circuit board with integrated circuits and red wiring.">
 <img class="photo" src="welcome2.jxl" width="800" height="533" alt="Original photograph of the same circuit board." >
@@ -62,6 +69,7 @@ button{font:inherit;border:0;background:none;text-decoration:underline;cursor:po
 
 <div class="progress" aria-hidden="true" id="progress" hidden><div id="bar"></div></div>
 <p class="muted"><span id="status">Automatically redirecting in 60 seconds…</span> <button id="cancel" type="button" aria-label="Cancel automatic redirect" hidden>abort?</button></p>
+</div>
 </main>
 <script>
 (() => {

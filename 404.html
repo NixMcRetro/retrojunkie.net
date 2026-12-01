@@ -19,8 +19,9 @@
 @media(prefers-color-scheme:dark){:root:not([data-theme]){color-scheme:dark;--bg:#111412;--fg:#e8ede8;--muted:#a9b3ab;--accent:#80e9b0;--track:#303933;--frame-text:#F5F0E4;--frame-panel:#242B38}}
 :root[data-theme="dark"]{color-scheme:dark;--bg:#111412;--fg:#e8ede8;--muted:#a9b3ab;--accent:#80e9b0;--track:#303933;--frame-text:#F5F0E4;--frame-panel:#242B38}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;min-height:100svh;display:grid;grid-template-rows:auto 1fr;justify-items:center;align-items:start;gap:16px;padding:12px 24px 24px;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif;text-align:center}
+body{margin:0;min-height:100vh;min-height:100svh;display:grid;justify-items:center;align-items:start;padding:4px 24px 24px;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,sans-serif;text-align:center}
 main{max-width:950px;width:100%;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
+.site-header{position:relative;min-width:0;width:100%}
 .domain{position:relative;width:100%;max-width:950px;aspect-ratio:950/100;background:#000;margin:0 auto;overflow:hidden}
 .domain img{position:absolute;top:0;left:0;display:block;width:100%;height:auto;max-width:none}
 .domain img:not(:first-child){opacity:0}
@@ -47,27 +48,36 @@ a,button{color:var(--accent)}
 button{font:inherit;border:0;background:none;text-decoration:underline;cursor:pointer;padding:0;display:inline}
 .tagline{font-family:ui-monospace,monospace;color:var(--muted);margin-top:4px}
 [hidden]{display:none!important}
-/* Keep the appearance control unobtrusive and aligned with the top-right page margin. */
-.appearance{justify-self:end;display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.875rem}
-.appearance button{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--muted);border-radius:4px;padding:4px 10px;min-height:36px;min-width:72px;text-decoration:none;cursor:pointer}
-.appearance button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* Compact icon-only appearance control, overlaid on the header. */
+.appearance{position:absolute;top:6px;right:8px;z-index:2}
+.appearance button{display:grid;place-items:center;width:36px;height:36px;border:1px solid #4b5d66;border-radius:9px;background:#232b37;color:#94c5ff;padding:0;text-decoration:none;cursor:pointer}
+.appearance button svg{width:19px;height:19px;display:block;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.appearance button[data-next="light"] .moon,.appearance button[data-next="dark"] .sun{display:none}
+.appearance button:focus-visible{outline:2px solid #94c5ff;outline-offset:2px}
+@media(hover:hover){.appearance button:hover{background:#303b49}}
 /* Full-bleed black banner with centred, cropped original lettering on narrow screens. */
 @media(max-width:860px){
- .domain{width:calc(100% + 48px);max-width:none;margin:0 -24px;height:min(100px,calc(100vw / 3.8));aspect-ratio:auto}
+ .site-header{width:calc(100% + 48px);margin:0 -24px}
+ .domain{width:100%;max-width:none;margin:0;height:min(100px,calc((100vw - 24px) / 3.8));aspect-ratio:auto}
  .domain img{width:auto;height:100%;left:50%;transform:translateX(-20%);clip-path:inset(0 63.1578947% 0 0)}
 }
 </style>
 </head>
 <body>
-<div class="appearance" id="appearance" hidden>
-<button id="theme" type="button">Dark mode</button>
-</div>
 <main>
+<header class="site-header">
 <h1 class="domain">
 <img src="/header-1.jxl" width="950" height="100" alt="RetroJunkie.net - Get Your Fix!">
 <img class="mega" src="/header-2.jxl" width="950" height="100" alt="">
 <img class="saturn" src="/header-3.jxl" width="950" height="100" alt="">
 </h1>
+<div class="appearance" id="appearance" hidden>
+<button id="theme" type="button" data-next="dark" aria-label="Switch to dark mode" title="Switch to dark mode">
+<svg class="moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M21 12.8A9 9 0 1 1 11.2 3 7.1 7.1 0 0 0 21 12.8Z"/></svg>
+<svg class="sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></svg>
+</button>
+</div>
+</header>
 <div class="content">
 <a class="welcome" href="https://mcretro.net/" aria-label="Visit McRetro.net">
 <img src="/welcome1.jxl" width="800" height="533" alt="Watercolour of a circuit board with integrated circuits and red wiring.">
@@ -87,8 +97,10 @@ button{font:inherit;border:0;background:none;text-decoration:underline;cursor:po
  const current = () => root.dataset.theme || (system.matches ? 'dark' : 'light');
  const update = () => {
   const next = current() === 'dark' ? 'light' : 'dark';
-  button.textContent = next === 'light' ? '☀ Light' : '☾ Dark';
-  button.setAttribute('aria-label', 'Switch to ' + next + ' mode');
+  button.dataset.next = next;
+  const label = 'Switch to ' + next + ' mode';
+  button.setAttribute('aria-label', label);
+  button.title = label;
  };
  button.addEventListener('click', () => {
   const preference = current() === 'dark' ? 'light' : 'dark';

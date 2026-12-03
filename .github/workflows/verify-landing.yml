@@ -1,0 +1,33 @@
+name: Verify RetroJunkie landing pages
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '**/*.html'
+      - '**/*.jxl'
+      - 'favicons/**'
+      - 'CNAME'
+      - '.nojekyll'
+      - '.github/tests/**'
+      - '.github/workflows/verify-landing.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: retrojunkie-verify-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '24'
+      - name: Check local assets, links and redirect controls
+        run: node .github/tests/verify-landing.mjs

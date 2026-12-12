@@ -1,16 +1,8 @@
-name: Verify RetroJunkie landing pages
+name: Verify static website
 
 on:
   pull_request:
     branches: [main]
-    paths:
-      - '**/*.html'
-      - '**/*.jxl'
-      - 'favicons/**'
-      - 'CNAME'
-      - '.nojekyll'
-      - '.github/tests/**'
-      - '.github/workflows/verify-landing.yml'
   workflow_dispatch:
 
 permissions:
